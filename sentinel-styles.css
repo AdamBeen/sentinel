@@ -1,0 +1,314 @@
+/* ============================================================
+   GSIH — MONITORING DASHBOARD
+   Clean Medical / Health Sector UI
+   White mode, soft teal & green accents, professional layout
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f6f5;
+  --surface:#ffffff;
+  --card:#ffffff;
+  --border:#d5e5e2;
+  --border-light:#e8f0ee;
+  --primary:#0d9488;
+  --primary-light:#14b8a6;
+  --primary-bg:rgba(13,148,136,.06);
+  --primary-border:rgba(13,148,136,.18);
+  --accent:#0284c7;
+  --accent-light:#38bdf8;
+  --green:#059669;
+  --green-bg:#ecfdf5;
+  --green-border:#a7f3d0;
+  --green-text:#065f46;
+  --orange:#d97706;
+  --orange-bg:#fffbeb;
+  --orange-border:#fcd34d;
+  --orange-text:#92400e;
+  --red:#dc2626;
+  --red-bg:#fef2f2;
+  --red-border:#fca5a5;
+  --red-text:#991b1b;
+  --blue:#2563eb;
+  --blue-bg:#eff6ff;
+  --blue-border:#93c5fd;
+  --purple:#7c3aed;
+  --purple-bg:#f5f3ff;
+  --purple-border:#c4b5fd;
+  --text:#1e293b;
+  --text-secondary:#475569;
+  --muted:#94a3b8;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 6px rgba(0,0,0,.05),0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 10px 25px rgba(0,0,0,.07),0 4px 10px rgba(0,0,0,.04);
+  --radius:10px;
+  --transition:.2s ease;
+  --font:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;overflow-x:hidden}
+a{color:var(--primary);text-decoration:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#f1f5f4}
+::-webkit-scrollbar-thumb{background:#b0cec8;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+
+/* ============================================================
+   SPLASH SCREEN
+   ============================================================ */
+#splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#f0f6f5 0%,#e0f2f1 40%,#f0fdfa 100%);
+  transition:opacity .8s ease,visibility .8s ease}
+#splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#splash .splash-logo{width:100px;height:100px;animation:splashPulse 2s ease infinite;
+  filter:drop-shadow(0 4px 12px rgba(13,148,136,.15))}
+#splash .splash-title{font-size:2.4rem;font-weight:900;letter-spacing:3px;margin-top:20px;color:var(--primary)}
+#splash .splash-sub{font-size:.82rem;color:var(--muted);margin-top:8px;letter-spacing:1px;font-weight:500}
+#splash .splash-bar{width:200px;height:3px;background:var(--border);border-radius:3px;margin-top:28px;overflow:hidden}
+#splash .splash-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-light));border-radius:3px;animation:splashLoad 2.4s ease forwards}
+@keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes splashLoad{0%{width:0}100%{width:100%}}
+
+/* ============================================================
+   SVG ICONS — inline icon sizing
+   ============================================================ */
+.ic{display:inline-block;vertical-align:middle;width:1em;height:1em;flex-shrink:0}
+.ic-sm{width:.85em;height:.85em}
+.ic-md{width:1.2em;height:1.2em}
+.ic-lg{width:1.5em;height:1.5em}
+.ic-xl{width:2em;height:2em}
+.ic-kpi{width:1.8rem;height:1.8rem;color:var(--primary)}
+.section-title .ic{width:1.1rem;height:1.1rem}
+.btn .ic{width:.9em;height:.9em}
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.container{max-width:1380px;margin:0 auto;padding:0 20px}
+.section{margin-bottom:32px}
+.section-title{font-size:.8rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;
+  color:var(--primary);text-transform:uppercase;letter-spacing:1.2px;
+  padding-bottom:10px;border-bottom:2px solid var(--border-light)}
+.section-title .icon{font-size:1.1rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+@media(max-width:1200px){.grid-6{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.grid-6,.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}}
+
+/* ============================================================
+   CARD — clean white panels with subtle border
+   ============================================================ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;
+  transition:var(--transition);box-shadow:var(--shadow)}
+.card:hover{box-shadow:var(--shadow-md);border-color:#c0d8d3}
+.card.status-green{border-left:4px solid var(--green)}
+.card.status-orange{border-left:4px solid var(--orange)}
+.card.status-red{border-left:4px solid var(--red)}
+
+/* ============================================================
+   BADGES — soft colored pills
+   ============================================================ */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.badge-green{background:var(--green-bg);color:var(--green-text);border:1px solid var(--green-border)}
+.badge-orange{background:var(--orange-bg);color:var(--orange-text);border:1px solid var(--orange-border)}
+.badge-red{background:var(--red-bg);color:var(--red-text);border:1px solid var(--red-border)}
+.badge-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.badge-purple{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+.badge-cyan{background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc}
+.badge-muted{background:#f1f5f9;color:var(--muted);border:1px solid #e2e8f0}
+
+/* ============================================================
+   BUTTONS — soft solid with subtle shadow
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;
+  border:1px solid var(--border);border-radius:8px;
+  background:white;color:var(--text);font-size:.78rem;font-weight:600;cursor:pointer;
+  transition:var(--transition);box-shadow:var(--shadow)}
+.btn:hover{box-shadow:var(--shadow-md);border-color:#b0cec8;background:#f8fffe}
+.btn-cyan{background:#ecfeff;color:#0e7490;border-color:#a5f3fc}
+.btn-cyan:hover{background:#cffafe;border-color:#67e8f9}
+.btn-red{background:var(--red-bg);color:var(--red-text);border-color:var(--red-border)}
+.btn-red:hover{background:#fee2e2;border-color:#f87171}
+.btn-green{background:var(--green-bg);color:var(--green-text);border-color:var(--green-border)}
+.btn-green:hover{background:#d1fae5;border-color:#6ee7b7}
+.btn-orange{background:var(--orange-bg);color:var(--orange-text);border-color:var(--orange-border)}
+.btn-orange:hover{background:#fef3c7;border-color:#fbbf24}
+.btn-sm{padding:5px 12px;font-size:.7rem}
+
+/* ============================================================
+   HEADER — white top bar with teal accent
+   ============================================================ */
+#header{background:white;border-bottom:1px solid var(--border);padding:10px 0;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+#header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary-light),var(--accent-light),var(--primary-light),var(--primary))}
+#header .inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo-area{display:flex;align-items:center;gap:10px}
+.logo-svg{width:36px;height:36px}
+.logo-text h1{font-size:1.1rem;font-weight:900;letter-spacing:1.5px;color:var(--primary)}
+.logo-text p{font-size:.6rem;color:var(--muted);letter-spacing:.8px;font-weight:500;text-transform:uppercase}
+.header-center{display:flex;align-items:center;gap:14px}
+#global-status{padding:5px 14px;border-radius:20px;font-weight:700;font-size:.68rem;letter-spacing:.8px;text-transform:uppercase;transition:var(--transition)}
+#global-status.green{background:var(--green-bg);color:var(--green-text);border:1px solid var(--green-border)}
+#global-status.orange{background:var(--orange-bg);color:var(--orange-text);border:1px solid var(--orange-border)}
+#global-status.red{background:var(--red-bg);color:var(--red-text);border:1px solid var(--red-border);animation:pulse-red 2s infinite}
+@keyframes pulse-red{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 4px rgba(220,38,38,.12)}}
+#clock{font-size:.75rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;min-width:170px;text-align:center}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ============================================================
+   KPI CARDS
+   ============================================================ */
+.kpi-card{text-align:center;padding:22px 12px}
+.kpi-card .kpi-icon{font-size:1.5rem;margin-bottom:6px}
+.kpi-card .kpi-value{font-size:1.5rem;font-weight:900;margin-bottom:2px;color:var(--primary);letter-spacing:.5px}
+.kpi-card .kpi-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-weight:600}
+.kpi-card .kpi-change{font-size:.7rem;font-weight:700}
+.kpi-change.up{color:var(--green)}
+.kpi-change.down{color:var(--red)}
+.kpi-change.stable{color:var(--muted)}
+
+/* ============================================================
+   GROUP STATUS CARDS
+   ============================================================ */
+.group-card{padding:0;overflow:hidden}
+.group-card .group-header{padding:14px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,#f0fdfa,#f0f9ff)}
+.group-card .group-header h3{font-size:.85rem;font-weight:800;color:var(--text)}
+.group-card .group-header .gid{font-size:.65rem;
+  background:var(--primary);color:white;padding:3px 10px;border-radius:4px;font-weight:700;letter-spacing:.8px}
+.group-card .group-body{padding:14px 20px}
+.group-metric{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border-light)}
+.group-metric:last-child{border-bottom:none}
+.group-metric .label{font-size:.75rem;color:var(--muted);font-weight:500}
+.group-metric .value{font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.group-card .group-footer{padding:12px 20px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;background:#fafffe}
+
+/* ============================================================
+   HEARTBEAT
+   ============================================================ */
+.heartbeat-row{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--border-light)}
+.heartbeat-row:last-child{border-bottom:none}
+.hb-label{min-width:50px;font-weight:700;font-size:.78rem;color:var(--primary)}
+.hb-bar-wrap{flex:1;height:20px;background:#f1f5f4;border:1px solid var(--border-light);border-radius:6px;overflow:hidden}
+.hb-bar{height:100%;border-radius:5px;transition:width .5s ease}
+.hb-info{min-width:130px;text-align:right;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500}
+.heartbeat-alert{margin-top:12px;padding:12px 16px;border-radius:8px;background:var(--red-bg);border:1px solid var(--red-border);color:var(--red-text);font-size:.82rem;font-weight:600;display:none;animation:fadeIn .3s}
+.heartbeat-alert.visible{display:flex;align-items:center;gap:8px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   ERROR LOGGER TABLE
+   ============================================================ */
+.logger-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+.logger-controls input[type="text"]{background:white;border:1px solid var(--border);border-radius:8px;padding:8px 14px;color:var(--text);font-size:.78rem;min-width:220px;outline:none;transition:var(--transition);font-weight:500}
+.logger-controls input[type="text"]::placeholder{color:var(--muted)}
+.logger-controls input[type="text"]:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,148,136,.1)}
+.filter-btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border-light);background:white;color:var(--muted);font-size:.7rem;cursor:pointer;transition:var(--transition);font-weight:600}
+.filter-btn.active,.filter-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-bg)}
+.error-table{width:100%;border-collapse:collapse;font-size:.76rem}
+.error-table thead{position:sticky;top:0}
+.error-table th{background:#f0f6f5;color:var(--text-secondary);text-align:left;padding:10px 12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;font-size:.65rem;border-bottom:2px solid var(--border)}
+.error-table td{padding:9px 12px;border-bottom:1px solid var(--border-light);vertical-align:middle;color:var(--text-secondary)}
+.error-table tbody tr{transition:var(--transition)}
+.error-table tbody tr:hover{background:#f8fffe}
+.table-wrap{max-height:340px;overflow-y:auto;border-radius:var(--radius);border:1px solid var(--border)}
+
+/* ============================================================
+   PATIENT JOURNEY
+   ============================================================ */
+.journey-flow{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:24px}
+.journey-step{text-align:center;padding:16px 20px;background:#f8fffe;border:1px solid var(--border);border-radius:10px;min-width:140px;transition:var(--transition)}
+.journey-step:hover{box-shadow:var(--shadow-md);border-color:#b0cec8}
+.journey-step .step-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.journey-step .step-time{font-size:1.2rem;font-weight:900;margin-top:4px;color:var(--primary)}
+.journey-arrow{font-size:1rem;color:var(--primary);padding:0 8px}
+.journey-total{text-align:center;margin-top:16px;font-size:1rem;font-weight:700;color:var(--text)}
+.journey-total .total-value{font-size:1.6rem;font-weight:900;color:var(--primary)}
+.journey-bar-chart{margin-top:20px}
+.jbar-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.jbar-label{min-width:70px;font-size:.72rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.jbar-track{flex:1;height:18px;background:#f1f5f4;border:1px solid var(--border-light);border-radius:6px;overflow:hidden}
+.jbar-fill{height:100%;border-radius:5px;transition:width .6s ease}
+.jbar-val{min-width:50px;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+
+/* ============================================================
+   FAILOVER
+   ============================================================ */
+.failover-panel{display:flex;gap:20px;align-items:stretch;flex-wrap:wrap}
+.failover-status{flex:1;min-width:280px}
+.failover-controls{flex:1;min-width:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.failover-big-btn{padding:16px 36px;font-size:.85rem;font-weight:800;border-radius:10px;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;transition:var(--transition);
+  border:2px solid var(--orange-border);background:var(--orange-bg);color:var(--orange-text);box-shadow:var(--shadow)}
+.failover-big-btn:hover{box-shadow:var(--shadow-md);background:#fef3c7}
+.failover-big-btn.activated{border-color:var(--green-border);color:var(--green-text);background:var(--green-bg)}
+.toggle-row{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--text-secondary);font-weight:600}
+.toggle-switch{width:48px;height:26px;border-radius:13px;background:#e2e8f0;border:1px solid #cbd5e1;position:relative;cursor:pointer;transition:var(--transition)}
+.toggle-switch.on{background:var(--primary);border-color:var(--primary)}
+.toggle-knob{width:20px;height:20px;border-radius:50%;background:white;position:absolute;top:2px;left:3px;transition:var(--transition);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.toggle-switch.on .toggle-knob{left:24px}
+
+/* ============================================================
+   SECURITY GOVERNANCE
+   ============================================================ */
+.sec-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border-light);flex-wrap:wrap;gap:8px;transition:var(--transition)}
+.sec-row:last-child{border-bottom:none}
+.sec-row:hover{background:#f8fffe}
+.sec-name{font-weight:700;font-size:.82rem;min-width:200px;color:var(--text)}
+.sec-details{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sec-detail{font-size:.72rem;color:var(--muted);font-weight:500}
+.sec-detail span{font-weight:700;color:var(--text)}
+.sec-actions{display:flex;gap:6px}
+
+/* ============================================================
+   AUDIT TRAIL
+   ============================================================ */
+.audit-table{width:100%;border-collapse:collapse;font-size:.76rem}
+.audit-table th{background:#f0f6f5;color:var(--text-secondary);text-align:left;padding:10px 12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;font-size:.65rem;border-bottom:2px solid var(--border)}
+.audit-table td{padding:9px 12px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
+.audit-table tbody tr{transition:var(--transition)}
+.audit-table tbody tr:hover{background:#f8fffe}
+
+/* ============================================================
+   CRASH TEST
+   ============================================================ */
+.crash-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.crash-btn{padding:12px 22px;border-radius:10px;font-weight:700;font-size:.78rem;cursor:pointer;transition:var(--transition)}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:9999}
+.modal-overlay.visible{display:flex}
+.modal-box{background:white;border:1px solid var(--border);border-radius:16px;padding:36px;max-width:480px;width:90%;text-align:center;box-shadow:var(--shadow-lg);animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-box h2{font-size:1.05rem;margin-bottom:10px;font-weight:800;color:var(--primary)}
+.modal-box p{color:var(--text-secondary);font-size:.85rem;margin-bottom:22px;line-height:1.7}
+.modal-box .btn{margin:0 4px}
+.inspect-overlay{position:fixed;inset:0;background:rgba(0,0,0,.25);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:9998}
+.inspect-overlay.visible{display:flex}
+.inspect-box{background:white;border:1px solid var(--border);border-radius:16px;padding:30px;max-width:600px;width:92%;box-shadow:var(--shadow-lg);animation:modalIn .3s ease;max-height:80vh;overflow-y:auto}
+.inspect-box h2{font-size:1rem;font-weight:800;margin-bottom:16px;color:var(--primary)}
+.inspect-box .close-btn{float:right;cursor:pointer;color:var(--muted);font-size:1.3rem;background:none;border:none;transition:var(--transition)}
+.inspect-box .close-btn:hover{color:var(--red)}
+.inspect-box ul{color:var(--text-secondary);padding-left:20px}
+.inspect-box p{color:var(--text-secondary)}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.slide-up{animation:slideUp .5s ease forwards}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:900px){
+  #header .inner{flex-direction:column;text-align:center}
+  .header-actions{justify-content:center}
+  .failover-panel{flex-direction:column}
+  .journey-flow{flex-direction:column}
+  .journey-arrow{transform:rotate(90deg)}
+  #splash .splash-title{font-size:1.8rem}
+  #splash .splash-logo{width:70px;height:70px}
+}

@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSIH — Gouvernance de Crise & Surveillance des Infrastructures Hospitalières</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<link rel="stylesheet" href="sentinel-styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></symbol><symbol id="ic-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol><symbol id="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="ic-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol><symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="ic-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol><symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></symbol><symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol><symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol><symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="ic-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></symbol><symbol id="ic-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="ic-silence" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></symbol><symbol id="ic-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol><symbol id="ic-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol><symbol id="ic-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol><symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol><symbol id="ic-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol><symbol id="ic-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="ic-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol><symbol id="ic-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/></symbol><symbol id="ic-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol></svg>
+
+<!-- SPLASH SCREEN — fades out after 3 seconds -->
+<div id="splash">
+  <svg class="splash-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="48" height="48" rx="12" fill="#0d9488"/>
+    <path d="M24 8 L24 16 M18 12 L30 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="14" y="18" width="20" height="22" rx="3" fill="white" fill-opacity=".2" stroke="white" stroke-width="1.5"/>
+    <path d="M20 26 L22 28.5 L28 22" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="34" r="2" fill="white" fill-opacity=".6"/>
+    <rect x="10" y="20" width="2" height="6" rx="1" fill="white" fill-opacity=".4"/>
+    <rect x="36" y="20" width="2" height="6" rx="1" fill="white" fill-opacity=".4"/>
+  </svg>
+  <div class="splash-title">GSIH</div>
+  <div class="splash-sub">Gouvernance de Crise &amp; Surveillance des Infrastructures Hospitalières</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<header id="header">
+  <div class="container inner">
+    <div class="logo-area">
+      <svg class="logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="48" height="48" rx="12" fill="#0d9488"/>
+        <path d="M24 8 L24 16 M18 12 L30 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="14" y="18" width="20" height="22" rx="3" fill="white" fill-opacity=".2" stroke="white" stroke-width="1.5"/>
+        <path d="M20 26 L22 28.5 L28 22" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="24" cy="34" r="2" fill="white" fill-opacity=".6"/>
+        <rect x="10" y="20" width="2" height="6" rx="1" fill="white" fill-opacity=".4"/>
+        <rect x="36" y="20" width="2" height="6" rx="1" fill="white" fill-opacity=".4"/>
+      </svg>
+      <div class="logo-text">
+        <h1>GSIH</h1>
+        <p>Gouvernance de Crise &amp; Surveillance des Infrastructures Hospitalières</p>
+      </div>
+    </div>
+    <div class="header-center">
+      <div id="global-status" class="green"><svg class="ic ic-sm"><use href="#ic-dot"/></svg> Opérationnel</div>
+      <div id="clock"></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-red" onclick="runCrashTest('silence')"><svg class="ic"><use href="#ic-alert"/></svg> Lancer Test de Crash</button>
+      <button class="btn btn-orange" onclick="activateFailover()"><svg class="ic"><use href="#ic-zap"/></svg> Activer le Basculement</button>
+      <button class="btn btn-cyan" onclick="exportAuditPDF()"><svg class="ic"><use href="#ic-download"/></svg> Exporter Audit PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding-top:24px;padding-bottom:60px">
+
+<!-- KPI CARDS -->
+<section class="section slide-up">
+  <div class="section-title"><svg class="ic"><use href="#ic-grid"/></svg> Santé Globale de l'Infrastructure</div>
+  <div class="grid-6" id="kpi-grid">
+    <div class="card kpi-card"><div class="kpi-icon"><svg class="ic-kpi"><use href="#ic-heart"/></svg></div><div class="kpi-value" id="kpi-health-val">—</div><div class="kpi-label">Score de Santé Système</div><div class="kpi-change stable" id="kpi-health-ch"></div></div>
+    <div class="card kpi-card"><div class="kpi-icon"><svg class="ic-kpi"><use href="#ic-gear"/></svg></div><div class="kpi-value" id="kpi-services-val">—</div><div class="kpi-label">Services Actifs</div><div class="kpi-change stable" id="kpi-services-ch"></div></div>
+    <div class="card kpi-card"><div class="kpi-icon"><svg class="ic-kpi"><use href="#ic-alert"/></svg></div><div class="kpi-value" id="kpi-alerts-val">—</div><div class="kpi-label">Alertes Critiques</div><div class="kpi-change stable" id="kpi-alerts-ch"></div></div>
+    <div class="card kpi-card"><div class="kpi-icon"><svg class="ic-kpi"><use href="#ic-clock"/></svg></div><div class="kpi-value" id="kpi-journey-val">—</div><div class="kpi-label">Parcours Patient Moy.</div><div class="kpi-change stable" id="kpi-journey-ch"></div></div>
+    <div class="card kpi-card"><div class="kpi-icon"><svg class="ic-kpi"><use href="#ic-x-circle"/></svg></div><div class="kpi-value" id="kpi-errors-val">—</div><div class="kpi-label">Erreurs Aujourd'hui</div><div class="kpi-change stable" id="kpi-errors-ch"></div></div>
+    <div class="card kpi-card"><div class="kpi-icon"><svg class="ic-kpi"><use href="#ic-shield"/></svg></div><div class="kpi-value" id="kpi-security-val">—</div><div class="kpi-label">Événements Sécurité</div><div class="kpi-change stable" id="kpi-security-ch"></div></div>
+  </div>
+</section>
+
+<!-- G1-G4 STATUS -->
+<section class="section slide-up">
+  <div class="section-title"><svg class="ic"><use href="#ic-layers"/></svg> État des Services — G1 à G4</div>
+  <div class="grid-4" id="group-grid">
+    <div class="card group-card status-green" id="card-g1">
+      <div class="group-header"><div><span class="gid">G1</span></div><h3>Passerelle Biométrique Intelligente</h3></div>
+      <div class="group-body">
+        <div class="group-metric"><span class="label">Statut</span><span class="value" id="g1-status"></span></div>
+        <div class="group-metric"><span class="label">Dernier Signal</span><span class="value" id="g1-hb">—</span></div>
+        <div class="group-metric"><span class="label">Requêtes/min</span><span class="value" id="g1-rpm">—</span></div>
+        <div class="group-metric"><span class="label">Erreurs 400 Bloquées</span><span class="value" id="g1-err">—</span></div>
+        <div class="group-metric"><span class="label">Alertes Limite de Débit</span><span class="value" id="g1-rate">—</span></div>
+        <div class="group-metric"><span class="label">Sévérité &gt; 85</span><span class="value" id="g1-sev">—</span></div>
+      </div>
+      <div class="group-footer"><button class="btn btn-sm btn-cyan" onclick="inspectGroup('G1')"><svg class="ic"><use href="#ic-search"/></svg> Inspecter</button></div>
+    </div>
+    <div class="card group-card status-green" id="card-g2">
+      <div class="group-header"><div><span class="gid">G2</span></div><h3>Moteur de Diagnostic IA</h3></div>
+      <div class="group-body">
+        <div class="group-metric"><span class="label">Statut</span><span class="value" id="g2-status"></span></div>
+        <div class="group-metric"><span class="label">Dernier Signal</span><span class="value" id="g2-hb">—</span></div>
+        <div class="group-metric"><span class="label">Diagnostics Traités</span><span class="value" id="g2-diag">—</span></div>
+        <div class="group-metric"><span class="label">Délais d'attente IA</span><span class="value" id="g2-timeout">—</span></div>
+        <div class="group-metric"><span class="label">Blocages Sécurité Allergie</span><span class="value" id="g2-allergy">—</span></div>
+        <div class="group-metric"><span class="label">Diagnostics Incertains</span><span class="value" id="g2-uncertain">—</span></div>
+      </div>
+      <div class="group-footer"><button class="btn btn-sm btn-cyan" onclick="inspectGroup('G2')"><svg class="ic"><use href="#ic-search"/></svg> Inspecter</button></div>
+    </div>
+    <div class="card group-card status-green" id="card-g3">
+      <div class="group-header"><div><span class="gid">G3</span></div><h3>FinTech & Couverture Sociale</h3></div>
+      <div class="group-body">
+        <div class="group-metric"><span class="label">Statut</span><span class="value" id="g3-status"></span></div>
+        <div class="group-metric"><span class="label">Dernier Signal</span><span class="value" id="g3-hb">—</span></div>
+        <div class="group-metric"><span class="label">Paiements Confirmés</span><span class="value" id="g3-pay">—</span></div>
+        <div class="group-metric"><span class="label">Paiements en Attente</span><span class="value" id="g3-pending">—</span></div>
+        <div class="group-metric"><span class="label">Latence API Assurance</span><span class="value" id="g3-latency">—</span></div>
+        <div class="group-metric"><span class="label">Double Facturation Bloquée</span><span class="value" id="g3-double">—</span></div>
+      </div>
+      <div class="group-footer"><button class="btn btn-sm btn-cyan" onclick="inspectGroup('G3')"><svg class="ic"><use href="#ic-search"/></svg> Inspecter</button></div>
+    </div>
+    <div class="card group-card status-green" id="card-g4">
+      <div class="group-header"><div><span class="gid">G4</span></div><h3>Pharma Intelligente & Chaîne d'Approvisionnement</h3></div>
+      <div class="group-body">
+        <div class="group-metric"><span class="label">Statut</span><span class="value" id="g4-status"></span></div>
+        <div class="group-metric"><span class="label">Dernier Signal</span><span class="value" id="g4-hb">—</span></div>
+        <div class="group-metric"><span class="label">Ordonnances Livrées</span><span class="value" id="g4-rx">—</span></div>
+        <div class="group-metric"><span class="label">Stocks Critiques</span><span class="value" id="g4-stock">—</span></div>
+        <div class="group-metric"><span class="label">Réapprovisionnements Auto</span><span class="value" id="g4-reorder">—</span></div>
+        <div class="group-metric"><span class="label">Codes QR Générés</span><span class="value" id="g4-qr">—</span></div>
+      </div>
+      <div class="group-footer"><button class="btn btn-sm btn-cyan" onclick="inspectGroup('G4')"><svg class="ic"><use href="#ic-search"/></svg> Inspecter</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- HEARTBEAT -->
+<section class="section slide-up">
+  <div class="section-title"><svg class="ic"><use href="#ic-activity"/></svg> Surveillance des Battements</div>
+  <div class="card" id="heartbeat-card">
+    <div id="heartbeat-rows"></div>
+    <div class="heartbeat-alert" id="hb-alert"><svg class="ic" style="color:var(--red)"><use href="#ic-alert"/></svg> <span id="hb-alert-text"></span></div>
+  </div>
+</section>
+
+<!-- ERROR LOGGER -->
+<section class="section slide-up">
+  <div class="section-title"><svg class="ic"><use href="#ic-file"/></svg> Journal d'Erreurs Centralisé</div>
+  <div class="card">
+    <div class="logger-controls">
+      <input type="text" id="log-search" placeholder="Rechercher des erreurs..." oninput="renderErrorTable()">
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="filter-btn active" data-filter="group" data-val="All" onclick="setFilter(this,'group')">Tous</button>
+        <button class="filter-btn" data-filter="group" data-val="G1" onclick="setFilter(this,'group')">G1</button>
+        <button class="filter-btn" data-filter="group" data-val="G2" onclick="setFilter(this,'group')">G2</button>
+        <button class="filter-btn" data-filter="group" data-val="G3" onclick="setFilter(this,'group')">G3</button>
+        <button class="filter-btn" data-filter="group" data-val="G4" onclick="setFilter(this,'group')">G4</button>
+      </div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="filter-btn active" data-filter="sev" data-val="All" onclick="setFilter(this,'sev')">Tous</button>
+        <button class="filter-btn" data-filter="sev" data-val="low" onclick="setFilter(this,'sev')">Faible</button>
+        <button class="filter-btn" data-filter="sev" data-val="medium" onclick="setFilter(this,'sev')">Moyen</button>
+        <button class="filter-btn" data-filter="sev" data-val="high" onclick="setFilter(this,'sev')">Élevé</button>
+        <button class="filter-btn" data-filter="sev" data-val="critical" onclick="setFilter(this,'sev')">Critique</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="error-table">
+        <thead><tr><th>Heure</th><th>Source</th><th>Type d'Erreur</th><th>Catégorie</th><th>Sévérité</th><th>Recommandation IA</th><th>Statut</th></tr></thead>
+        <tbody id="error-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT JOURNEY -->
+<section class="section slide-up">
+  <div class="section-title"><svg class="ic"><use href="#ic-clock"/></svg> Suivi de Latence du Parcours Patient</div>
+  <div class="card">
+    <div class="journey-flow" id="journey-flow"></div>
+    <div class="journey-total">Durée Totale : <span class="total-value" id="journey-total-val">—</span> <span id="journey-total-badge"></span></div>
+    <div style="margin-top:24px"><strong style="font-size:.85rem;color:var(--muted)">5 Dernières Transactions Patients</strong></div>
+    <div class="journey-bar-chart" id="journey-bars"></div>
+  </div>
+</section>
+
+<!-- FAILOVER -->
+<section class="section slide-up">
+  <div class="section-title"><svg class="ic"><use href="#ic-zap"/></svg> Contrôle de Basculement d'Urgence</div>
+  <div class="card">
+    <div class="failover-panel">
+      <div class="failover-status card" style="background:var(--surface)">
+        <h3 style="margin-bottom:12px;font-size:.95rem">Système Bancaire / Assurance G3</h3>
+        <div class="group-metric"><span class="label">Statut du Service</span><span class="value" id="fo-g3-status"></span></div>
+        <div class="group-metric"><span class="label">État du Basculement</span><span class="value" id="fo-state">En Attente</span></div>
+        <div class="group-metric"><span class="label">Route de Secours</span><span class="value" style="color:var(--muted);font-size:.78rem">Google Sheet Backup Ledger</span></div>
+        <div class="group-metric"><span class="label">Dernier Basculement</span><span class="value" id="fo-last">Jamais</span></div>
+      </div>
+      <div class="failover-controls card" style="background:var(--surface)">
+        <button class="failover-big-btn" id="fo-btn" onclick="activateFailover()"><svg class="ic"><use href="#ic-zap"/></svg> Activer le Basculement d'Urgence</button>
+        <div class="toggle-row">
+          <span>Manuel</span>
+          <div class="toggle-switch" id="fo-toggle" onclick="toggleFailoverMode()"><div class="toggle-knob"></div></div>
+          <span>Auto</span>
+        </div>
+        <p style="font-size:.75rem;color:var(--muted);max-width:300px;text-align:center;margin-top:4px">Route de secours d'urgence : Registre de Sauvegarde Google Sheet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY GOVERNANCE -->
+<section class="section slide-up">
+  <div class="section-title"><svg class="ic"><use href="#ic-shield"/></svg> Gouvernance Sécurité</div>
+  <div class="card" style="padding:0" id="sec-card"><div id="sec-rows"></div></div>
+</section>
+
+<!-- AUDIT TRAIL -->
+<section class="section slide-up">
+  <div class="section-title"><svg class="ic"><use href="#ic-clipboard"/></svg> Journal d'Audit</div>
+  <div class="card">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn btn-cyan" onclick="exportAuditPDF()"><svg class="ic"><use href="#ic-download"/></svg> Exporter Audit PDF</button></div>
+    <div class="table-wrap">
+      <table class="audit-table">
+        <thead><tr><th>Horodatage</th><th>ID Événement</th><th>Acteur / Système</th><th>Action</th><th>Résultat</th></tr></thead>
+        <tbody id="audit-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CRASH TEST -->
+<section class="section slide-up">
+  <div class="section-title"><svg class="ic"><use href="#ic-tool"/></svg> Centre de Tests de Crash</div>
+  <div class="card" style="text-align:center">
+    <p style="color:var(--muted);margin-bottom:18px;font-size:.85rem">Simuler des scénarios de défaillance pour valider la résilience du système GSIH.</p>
+    <div class="crash-grid">
+      <button class="crash-btn btn btn-red" onclick="runCrashTest('silence')"><svg class="ic"><use href="#ic-silence"/></svg> Simuler Silence G1</button>
+      <button class="crash-btn btn btn-orange" onclick="runCrashTest('ai-timeout')"><svg class="ic"><use href="#ic-cpu"/></svg> Simuler Délai IA G2</button>
+      <button class="crash-btn btn btn-orange" onclick="runCrashTest('insurance-down')"><svg class="ic"><use href="#ic-dollar"/></svg> Simuler Panne API Assurance G3</button>
+      <button class="crash-btn btn btn-red" onclick="runCrashTest('perf-crisis')"><svg class="ic"><use href="#ic-trending"/></svg> Simuler Crise de Performance</button>
+      <button class="crash-btn btn btn-green" onclick="resetSystem()"><svg class="ic"><use href="#ic-refresh"/></svg> Réinitialiser le Système</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-failover">
+  <div class="modal-box">
+    <h2><svg class="ic ic-md" style="color:var(--orange)"><use href="#ic-zap"/></svg> Activation du Basculement d'Urgence</h2>
+    <p>Basculement activé. Les services financiers G3 sont maintenant <strong>contournés</strong>. Toutes les transactions sont redirigées vers le <strong>Registre de Sauvegarde Google Sheet</strong>.</p>
+    <button class="btn btn-green" onclick="closeModal('modal-failover')">Acquitté</button>
+  </div>
+</div>
+<div class="inspect-overlay" id="inspect-modal">
+  <div class="inspect-box">
+    <button class="close-btn" onclick="closeInspect()">&times;</button>
+    <h2 id="inspect-title"></h2>
+    <div id="inspect-body"></div>
+  </div>
+</div>
+
+<script src="sentinel-data.js"></script>
+<script src="sentinel-app.js"></script>
+</body>
+</html>
